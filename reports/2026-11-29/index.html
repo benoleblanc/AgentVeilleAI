@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>IA cette semaine : Lemon Squeezy ferme ses portes, Anthropic explose en Bourse, pis la vidéo IA n&#39;a jamais été aussi folle — Veille IA Hebdomadaire</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Entre la fermeture-surprise de Lemon Squeezy, l&#39;IPO à 81 milliards $ d&#39;Anthropic et le nouveau trio de tête en vidéo IA, ton topo hebdo qui vulgarise tout, sans jargon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>/* ==========================================================================
+   Agent de Veille IA Hebdomadaire — style &#34;magazine&#34; (web)
+   ========================================================================== */
+
+:root {
+  --bg: #f7f5f0;
+  --bg-card: #ffffff;
+  --ink: #1b1b1f;
+  --ink-soft: #52525b;
+  --accent: #6a3df5;
+  --accent-soft: #efe9ff;
+  --line: #e6e2d8;
+  --success: #0f8a5f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111114;
+    --bg-card: #1a1a1f;
+    --ink: #f2f1ee;
+    --ink-soft: #a3a3ad;
+    --accent: #a78bfa;
+    --accent-soft: #241c3d;
+    --line: #2c2c33;
+    --success: #34d399;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: &#34;Inter&#34;, &#34;Segoe UI&#34;, system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+h1, h2, h3, h4 {
+  font-family: &#34;Fraunces&#34;, Georgia, &#34;Times New Roman&#34;, serif;
+  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site-header {
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .kicker {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.site-header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 0.6rem;
+}
+
+.site-header p {
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+/* --- Cartes d&#39;archive (index) ------------------------------------------ */
+
+.archive-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+.report-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.report-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.report-card .date {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.report-card h2 {
+  font-size: 1.35rem;
+  margin: 0.4rem 0 0.5rem;
+}
+
+.report-card p {
+  color: var(--ink-soft);
+  margin: 0 0 1rem;
+}
+
+.report-card .links a {
+  font-weight: 600;
+  margin-right: 1.25rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 4rem 1rem;
+}
+
+/* --- Page d&#39;un rapport --------------------------------------------------- */
+
+.report-meta {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.report-content h2 {
+  font-size: 1.6rem;
+  margin-top: 3rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.report-content h3 {
+  font-size: 1.2rem;
+  margin-top: 2.2rem;
+  color: var(--accent);
+}
+
+.report-content h4 {
+  font-size: 1.02rem;
+  margin-top: 1.4rem;
+}
+
+.report-content p { margin: 0.9rem 0; }
+
+.report-content ul, .report-content ol {
+  padding-left: 1.4rem;
+}
+
+.report-content li { margin: 0.35rem 0; }
+
+.report-content blockquote {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.2rem;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
+
+.report-content blockquote p { margin: 0; }
+
+.report-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+}
+
+.report-content th, .report-content td {
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+}
+
+.report-content th {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.report-content code {
+  background: var(--accent-soft);
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.pdf-badge {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 0.7rem 1.3rem;
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.pdf-badge:hover { text-decoration: none; opacity: 0.9; }
+
+footer.site-footer {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  padding: 2rem 1rem 3rem;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a class="back-link" href="../../index.html">&larr; Retour à l'archive</a>
+
+
+
+  <header>
+    <div class="date">29 novembre 2026</div>
+    <h1>IA cette semaine : Lemon Squeezy ferme ses portes, Anthropic explose en Bourse, pis la vidéo IA n&#39;a jamais été aussi folle</h1>
+    <p class="report-meta">Entre la fermeture-surprise de Lemon Squeezy, l&#39;IPO à 81 milliards $ d&#39;Anthropic et le nouveau trio de tête en vidéo IA, ton topo hebdo qui vulgarise tout, sans jargon.<br>Taux utilisés : 1 USD = 1.4243 CAD · 1 EUR = 1.5588 CAD</p>
+  </header>
+
+
+  <div class="report-content">
+    <p>Salut la gang ! ☕ Installe-toi confortablement, parce que cette semaine a été chargée en actualité IA (intelligence artificielle). On jase de tout ça ensemble, sans prétention, comme si on placotait autour d'un café. Promis : pas un seul terme technique sans explication.</p>
+<hr />
+<h1 id="section-1-etat-de-la-situation">SECTION 1 : ÉTAT DE LA SITUATION</h1>
+<h2 id="1-creation-multimedia-video-image-audio">1. Création Multimédia (Vidéo, Image &amp; Audio)</h2>
+<h3 id="le-topo">Le topo</h3>
+<p>En 2026, la génération vidéo par IA (c'est-à-dire créer une vidéo juste à partir d'un texte ou d'une image, sans caméra ni acteur) est rendue vraiment mature. Trois critères séparent les outils :</p>
+<ul>
+<li><strong>L'audio natif</strong> : ça veut dire que le son (voix, musique, bruits) est généré <em>en même temps</em> que l'image, pas ajouté après coup en post-production. C'est plus fluide et ça synchronise mieux les lèvres (le fameux <em>lip sync</em>).</li>
+<li><strong>La durée max des clips</strong> : certains outils plafonnent à 5-10 secondes, d'autres montent à 60 secondes et plus.</li>
+<li><strong>Le "image-to-video"</strong> : tu pars d'une photo existante et l'IA l'anime, plutôt que de tout générer à partir de zéro (texte seulement).</li>
+</ul>
+<h3 id="palmares-du-moment">Palmarès du moment</h3>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Outil</th>
+<th>Pourquoi il brille</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇</td>
+<td><strong>Veo 3.1 (Google)</strong></td>
+<td>Le meilleur pour l'audio : dialogues, musique et effets sonores synchronisés nativement. Qualité "cinéma".</td>
+</tr>
+<tr>
+<td>🥈</td>
+<td><strong>Kling 3.0 (Kuaishou)</strong></td>
+<td>Meilleur rapport qualité-prix, palier gratuit généreux (jusqu'à 66 crédits/jour), excellent pour les clips longs avec personnages cohérents.</td>
+</tr>
+<tr>
+<td>🥉</td>
+<td><strong>Runway Gen-4</strong></td>
+<td>Le "couteau suisse" des pros : génération ET montage dans le même espace de travail.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mention spéciale débutant :</strong> Pika pour sa simplicité, et Grok Imagine pour sa gratuité (encore, pour l'instant).</p>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Prix d'entrée (converti CAD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Veo 3.1 (Google AI Pro)</td>
+<td>~28,49 $ CAD/mois</td>
+</tr>
+<tr>
+<td>Kling 3.0</td>
+<td>dès ~9,96 $ CAD/mois</td>
+</tr>
+<tr>
+<td>Runway Gen-4</td>
+<td>de 21,36 $ à 135,31 $ CAD/mois</td>
+</tr>
+<tr>
+<td>Sora 2 (ChatGPT Plus)</td>
+<td>~28,49 $ CAD/mois</td>
+</tr>
+<tr>
+<td>HeyGen (avatars parlants)</td>
+<td>de 34,18 $ à 102,55 $ CAD/mois</td>
+</tr>
+<tr>
+<td>Synthesia (vidéos corporatives)</td>
+<td>de 42,73 $ à 128,19 $ CAD/mois</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-developpement-codage-integrations">2. Développement, Codage &amp; Intégrations</h2>
+<h3 id="le-topo_1">Le topo</h3>
+<p>Un <strong>IDE</strong> (environnement de développement intégré — le logiciel où les programmeurs écrivent leur code) n'est plus juste un éditeur de texte amélioré : il héberge maintenant des <strong>agents de code</strong>, soit des IA capables d'écrire, tester et corriger du code de façon quasi autonome. Un <strong>ADE</strong> (environnement de développement d'agents) va encore plus loin en gérant <em>plusieurs</em> agents en parallèle, comme un chef d'orchestre qui supervise une équipe de robots-codeurs.</p>
+<h3 id="palmares-du-moment_1">Palmarès du moment</h3>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Outil</th>
+<th>Pourquoi il brille</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇</td>
+<td><strong>Cursor</strong></td>
+<td>L'IDE "IA-first" le plus populaire chez les développeurs pros — tout est pensé autour de l'IA.</td>
+</tr>
+<tr>
+<td>🥈</td>
+<td><strong>Claude Code</strong></td>
+<td>Le champion du terminal (interface en ligne de commande) pour le codage complexe et le débogage profond.</td>
+</tr>
+<tr>
+<td>🥉</td>
+<td><strong>GitHub Copilot</strong></td>
+<td>Le choix par défaut pour les équipes déjà dans l'écosystème GitHub/VS Code.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Prix (converti CAD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cursor</td>
+<td>Gratuit / 28,49 $ Pro / 85,46 $ Pro+ / 284,86 $ Ultra par mois</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>Facturé à l'usage, ou inclus dans Claude Max (142,43 $ CAD/mois)</td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td>Gratuit à 106,82 $ CAD/mois selon le forfait</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-plateformes-de-paiement-merchant-of-record">3. Plateformes de Paiement (Merchant of Record)</h2>
+<blockquote>
+<p>🧾 <strong>Rappel pour les non-initiés :</strong> un <strong>MOR</strong> (<em>Merchant of Record</em>, ou "revendeur officiel") agit comme vendeur légal de ton produit à ta place. Contrairement à un simple processeur de paiement (comme un terminal Interac qui ne fait que faire transiter l'argent), un MOR calcule, collecte et remet lui-même les taxes de vente (TPS, TVA, etc.) partout dans le monde. Gros avantage si tu vends un abonnement à l'international et que tu ne veux pas devenir comptable fiscal international.</p>
+</blockquote>
+<h3 id="palmares-du-moment_2">Palmarès du moment</h3>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Plateforme</th>
+<th>Bonne pour l'abonnement ?</th>
+<th>Simple à utiliser ?</th>
+<th>Gère les taxes ?</th>
+<th>Interface en français ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇</td>
+<td><strong>Paddle</strong></td>
+<td>Oui, conçu pour ça</td>
+<td>Oui, assez intuitif</td>
+<td>Oui, TPS/TVA mondiale automatique</td>
+<td>Partiel — la page de paiement du client peut s'afficher en français, mais le tableau de bord admin reste en anglais</td>
+</tr>
+<tr>
+<td>🥈</td>
+<td><strong>FastSpring</strong></td>
+<td>Oui, orienté entreprise</td>
+<td>Moyen — plus complexe, pensé pour du volume</td>
+<td>Oui, complet (facture + remise des taxes)</td>
+<td>Partiel — checkout localisable, back-office en anglais</td>
+</tr>
+<tr>
+<td>🥉</td>
+<td><strong>Dodo Payments</strong></td>
+<td>Oui, facturation + MOR en un bloc</td>
+<td>Oui, pensé pour les développeurs</td>
+<td>Oui</td>
+<td>Non confirmé — plateforme récente, documentation principalement en anglais</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Plateforme</th>
+<th>Tarification (convertie CAD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paddle</td>
+<td>5 % + 0,71 $ CAD par transaction</td>
+</tr>
+<tr>
+<td>FastSpring</td>
+<td>Tarif sur mesure, non public (part de revenu négociée)</td>
+</tr>
+<tr>
+<td>Dodo Payments</td>
+<td>4 % + 0,57 $ CAD (domestique US), +1,5 % à l'international, +0,5 % sur les abonnements</td>
+</tr>
+</tbody>
+</table>
+<p><strong>💡 Recommandation pour un francophone unilingue :</strong> Aucune de ces plateformes n'offre encore un vrai tableau de bord natif en français. <strong>Paddle reste le choix le plus sécuritaire</strong> : c'est le plus documenté, le plus utilisé, et ta page de paiement client peut s'afficher en français même si, toi, tu devras naviguer ton admin en anglais (une extension de traduction de navigateur comme Google Traduire fait très bien la job en attendant mieux).</p>
+<hr />
+<h2 id="4-productivite-recherche">4. Productivité &amp; Recherche</h2>
+<h3 id="le-topo_2">Le topo</h3>
+<p>Un <strong>LLM</strong> (grand modèle de langage — le genre de "cerveau" derrière ChatGPT, entraîné à comprendre et produire du texte) sert de base aux assistants généralistes. Mais pour la <em>recherche</em> précisément, il faut des outils qui vont chercher de l'info à jour sur le web et qui <strong>citent leurs sources</strong> — sinon tu risques l'<strong>hallucination</strong> (quand l'IA invente un fait avec un aplomb total).</p>
+<h3 id="palmares-du-moment_3">Palmarès du moment</h3>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Outil</th>
+<th>Pourquoi il brille</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇</td>
+<td><strong>ChatGPT</strong></td>
+<td>Le plus polyvalent, le plus utilisé, bon pour à peu près tout.</td>
+</tr>
+<tr>
+<td>🥈</td>
+<td><strong>Claude</strong></td>
+<td>Référence pour l'analyse de longs documents et l'écriture nuancée.</td>
+</tr>
+<tr>
+<td>🥉</td>
+<td><strong>Perplexity</strong></td>
+<td>Le meilleur pour la recherche web sourcée — chaque réponse vient avec ses liens.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Mention spéciale :</em> <strong>NotebookLM</strong> (Google, gratuit) pour résumer <em>tes propres</em> documents.</p>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Prix (converti CAD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT Plus</td>
+<td>~28,49 $ CAD/mois</td>
+</tr>
+<tr>
+<td>Claude Pro</td>
+<td>~28,49 $ CAD/mois</td>
+</tr>
+<tr>
+<td>Perplexity Pro</td>
+<td>~28,49 $ CAD/mois</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-agents-creation-dautomatisations">5. Agents &amp; Création d'automatisations</h2>
+<h3 id="le-topo_3">Le topo</h3>
+<p>Un <strong>agent IA autonome</strong>, contrairement à un chatbot qui attend chaque message, planifie et exécute plusieurs étapes tout seul (chercher, rédiger, coder) avant de te livrer un résultat fini. Les plateformes <strong>no-code</strong> (sans besoin d'écrire une ligne de code) permettent de brancher ces agents sur tes logiciels existants (CRM, courriel, etc.) via une interface visuelle de type "glisser-déposer".</p>
+<h3 id="palmares-du-moment_4">Palmarès du moment</h3>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Outil</th>
+<th>Pourquoi il brille</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇</td>
+<td><strong>n8n</strong></td>
+<td>Le plus puissant techniquement, open source (code source ouvert et gratuit), auto-hébergeable pour garder tes données chez toi.</td>
+</tr>
+<tr>
+<td>🥈</td>
+<td><strong>Make</strong></td>
+<td>Le plus facile à prendre en main pour les non-techniciens, 3000+ applications connectables.</td>
+</tr>
+<tr>
+<td>🥉</td>
+<td><strong>Relay.app</strong></td>
+<td>Son approche "humain dans la boucle" (<em>human-in-the-loop</em>) te laisse valider chaque étape sensible avant que l'IA agisse.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Prix (converti CAD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n8n</td>
+<td>Gratuit en auto-hébergé / dès 31,18 $ CAD/mois en infonuagique</td>
+</tr>
+<tr>
+<td>Make</td>
+<td>Gratuit / dès 24,94 $ CAD/mois</td>
+</tr>
+<tr>
+<td>Relay.app</td>
+<td>Dès 27,06 $ CAD/mois</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-ecriture-naturelle-ecrire-comme-un-humain-prompts-cles">6. Écriture naturelle ("Écrire comme un humain") &amp; Prompts clés</h2>
+<h3 id="le-topo_4">Le topo</h3>
+<p>Les <strong>détecteurs d'IA</strong> (comme GPTZero ou Turnitin) analysent la structure de ton texte pour deviner s'il a été écrit par une IA. Les <strong>outils d'humanisation</strong> retravaillent le texte pour casser les tics typiques de l'IA (phrases trop parfaites, vocabulaire répétitif, le fameux surusage du tiret cadratin "—"). Mais la meilleure technique reste gratuite : donner du contexte précis et des exemples à l'IA plutôt que de la laisser deviner.</p>
+<h3 id="palmares-du-moment_5">Palmarès du moment</h3>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Outil</th>
+<th>Pourquoi il brille</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇</td>
+<td><strong>Walter Writes</strong></td>
+<td>Le seul qui combine un vrai contournement de détection ET une qualité d'écriture qui reste bonne.</td>
+</tr>
+<tr>
+<td>🥈</td>
+<td><strong>QuillBot</strong></td>
+<td>Excellent pour le ton académique/professionnel, en plus d'être un correcteur complet.</td>
+</tr>
+<tr>
+<td>🥉</td>
+<td><strong>WriteHuman</strong></td>
+<td>Bon rapport qualité-prix, fonctionne directement dans Gmail, LinkedIn, Notion via une extension.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Prix (converti CAD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walter Writes</td>
+<td>Essai gratuit, tarif payant non communiqué publiquement</td>
+</tr>
+<tr>
+<td>QuillBot</td>
+<td>Freemium, tarif Premium non précisé dans nos sources</td>
+</tr>
+<tr>
+<td>WriteHuman</td>
+<td>25,64 $ / 38,46 $ / 68,37 $ CAD par mois (Basic/Pro/Ultra)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="prompts-cles-a-retenir">💬 Prompts clés à retenir</h3>
+<blockquote>
+<p>Écris un post LinkedIn pour des dirigeants de PME de 10 à 50 salariés. Ils ont déjà testé ChatGPT, mais leurs équipes ne l'utilisent pas. Ils hésitent entre former tout le monde ou seulement deux ou trois personnes. Après lecture, ils doivent savoir par quoi commencer cette semaine. Ne leur explique pas ce qu'est l'IA.</p>
+<p>Ne réécris pas ce texte. Joue le rôle d'un lecteur exigeant. Relève au maximum cinq problèmes : phrase creuse, affirmation sans preuve, répétition, passage qui ne répond pas au lecteur, ton différent de mes exemples. Cite le passage exact et explique le problème. Si tu ne trouves rien, dis-le.</p>
+</blockquote>
+<p><strong>Le truc à retenir :</strong> plus ton prompt (ta consigne à l'IA) est détaillé et personnel, moins le résultat aura l'air générique.</p>
+<hr />
+<h2 id="7-actualites-tendances-etat-de-la-situation">7. Actualités, Tendances &amp; État de la situation</h2>
+<h3 id="le-topo_5">Le topo</h3>
+<p>2026 marque le passage de "tester l'IA" à "industrialiser l'IA" — les entreprises mesurent maintenant le retour sur investissement plutôt que de juste jouer avec des gadgets. On voit aussi émerger la notion de <strong>modèles frontières</strong> (les plus puissants, chers et lents, réservés aux tâches complexes) versus <strong>petits modèles de langage</strong> (moins chers, capables de tourner localement, qui gèrent 80 % des tâches courantes).</p>
+<h3 id="palmares-du-moment-modeles-frontieres-dominants">Palmarès du moment (modèles frontières dominants)</h3>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Modèle</th>
+<th>Pourquoi il brille</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇</td>
+<td><strong>Claude Opus 4.5/5.5 (Anthropic)</strong></td>
+<td>Référence pour le raisonnement et l'écriture professionnelle, en pleine ascension depuis son entrée en Bourse.</td>
+</tr>
+<tr>
+<td>🥈</td>
+<td><strong>Gemini 4 (famille Neon/Carbon/Hydrogen, Google)</strong></td>
+<td>Meilleure intégration à la recherche web en temps réel.</td>
+</tr>
+<tr>
+<td>🥉</td>
+<td><strong>GPT-6.2 Astra (OpenAI)</strong></td>
+<td>Gains de performance incrémentaux, mais baisse de prix marquée en API.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="section-2-nouveautes-de-la-semaine">SECTION 2 : NOUVEAUTÉS DE LA SEMAINE</h1>
+<h2 id="1-creation-multimedia">1. Création Multimédia</h2>
+<ul>
+<li><strong>Disney+ et l'IA qui garde le crayon humain</strong> : sur la série <em>Ozzy Fox</em>, l'IA transforme une note de mise en scène en scène 3D en 2 minutes (contre 20 avant), mais les artistes dessinent toujours à la main et valident chaque image avant le rendu final.</li>
+<li><strong>Fish Audio</strong> apprend à ses agents vocaux à ne pas couper la parole : un "oui" ne l'interrompt pas, un "attendez" oui. Pour l'instant, anglais seulement.</li>
+<li><strong>Unite.AI</strong> signale qu'une plateforme donne maintenant accès à plus de 200 modèles d'image/vidéo/audio/musique (dont Veo, Kling, Seedance, ElevenLabs) dans un seul espace de travail.</li>
+<li><strong>CNET</strong> confirme l'arrivée de <strong>Veo Omni</strong>, le dernier modèle de Google (lancé à I/O 2026), qui accepte du texte, des images ET des vidéos comme entrée (approche "multimodale").</li>
+<li><strong>GenV</strong> (appli mobile) combine Veo 3.1 Fast et Grok 3 pour générer des vidéos cinématographiques directement sur ton téléphone.</li>
+</ul>
+<h2 id="2-developpement-codage-integrations_1">2. Développement, Codage &amp; Intégrations</h2>
+<ul>
+<li><strong>JetBrains + Netflix</strong> : une étude de cas montre que les agents de codage deviennent 20 à 30 % plus efficaces (jusqu'à 65 % dans les meilleurs cas) quand ils ont accès à la compréhension de code d'IntelliJ IDEA, même sans l'IDE ouvert.</li>
+<li><strong>Sondage JetBrains (15 000+ développeurs, 2026)</strong> : 90 % utilisent des agents IA au moins une fois par semaine, 68 % tous les jours, et les agents écrivent en moyenne 47 % du code produit par les devs sondés.</li>
+<li><strong>DMCC, JetBrains et Google for Developers</strong> lancent un concours de démarrage IA de 40 000 $ US (~56 972 $ CAD) à Dubaï, incluant une étude de cas sur les agents de codage headless (sans interface graphique).</li>
+<li><strong>JetBrains Air</strong> : nouveau plugin qui transforme l'IDE en espace de travail pour gérer plusieurs agents externes en parallèle.</li>
+</ul>
+<h2 id="3-plateformes-de-paiement">3. Plateformes de Paiement</h2>
+<ul>
+<li>🚨 <strong>Grosse nouvelle : Lemon Squeezy ferme boutique.</strong> La plateforme a arrêté les nouvelles inscriptions le 16 novembre et cessera complètement de traiter les paiements (renouvellements inclus) le 31 mars 2027. Lemon Squeezy redirige ses vendeurs vers <strong>Stripe Managed Payments</strong>, le nouveau service MOR de Stripe lui-même.</li>
+<li>Une comparaison indépendante (22 novembre 2026) calcule qu'un MOR coûte entre 0,54 $ et 0,72 $ US de plus qu'un Stripe standard par transaction de 24 $ US — un écart jugé minime vu tout le travail fiscal évité.</li>
+<li><strong>AgentaOS</strong> lance un "growth MOR" à 0 $/mois pour commencer : 4,5 % + 0,78 $ CAD par vente carte, ou seulement 1,5 % par virement bancaire, avec un service d'optimisation de prix inclus.</li>
+<li><strong>Polar</strong> continue de se positionner comme MOR spécialisé pour produits développeurs, avec facturation à l'usage intégrée.</li>
+</ul>
+<h2 id="4-productivite-recherche_1">4. Productivité &amp; Recherche</h2>
+<ul>
+<li><strong>Étude Ipsos</strong> : 44 % des PME françaises utilisent ou expérimentent l'IA ; 53 % des utilisateurs réguliers d'agents IA disent gagner du temps sur les tâches courantes ; 60 % restent toutefois inquiets de la fiabilité des résultats.</li>
+<li><strong>ChatGPT Space</strong> a commencé son déploiement mondial le 20 novembre pour les abonnés Plus de 18 ans et plus.</li>
+<li><strong>Gemini 4 Neon</strong> débarque dans l'appli Gemini pour les abonnés Pro et Ultra, misant sur des sources web fréquentes pour des recherches à jour.</li>
+<li><strong>Databricks</strong> a présenté le 11 novembre la "deuxième génération" de son assistant Genie, avec une nouvelle fonction d'ontologie (classification automatique des données) semi-automatique — le gros du travail de curation reste toutefois humain.</li>
+<li><strong>Zoom</strong> ouvre sa "couche de contexte unifiée" (Unified Context Layer), consultable depuis Claude, GPT, Codex, Gemini ou Copilot.</li>
+</ul>
+<h2 id="5-agents-creation-dautomatisations_1">5. Agents &amp; Création d'automatisations</h2>
+<ul>
+<li><strong>Microsoft Ignite</strong> : annonce d'<strong>Autopilot</strong> (agent longue durée pour le travail récurrent), <strong>Microsoft IQ</strong> (mémoire organisationnelle partagée) et <strong>Agent 365</strong> (un panneau de contrôle pour superviser la sécurité et l'identité des agents en entreprise).</li>
+<li><strong>Replit Missions</strong> : un système qui coordonne plusieurs agents IA pour planifier, bâtir, tester et itérer vers un objectif précis. Exemple cité : une plateforme de surveillance d'applications bâtie en 2 jours pour 3 000 $ US (~4 273 $ CAD).</li>
+<li><strong>OpenAI ferme son Agent Builder le 30 novembre 2026</strong>, forçant les équipes à migrer vers le Agents SDK ou Workspace Agents.</li>
+<li><strong>Anthropic lance Claude Ship (23 novembre)</strong> : des agents IA qui relisent, corrigent et approuvent automatiquement les demandes de fusion de code (<em>pull requests</em>).</li>
+<li><strong>Linq</strong> annonce un nouveau financement pour des API permettant aux agents de texter, appeler et naviguer sur le web comme un humain le ferait.</li>
+</ul>
+<h2 id="6-ecriture-naturelle-prompts-cles">6. Écriture naturelle &amp; Prompts clés</h2>
+<ul>
+<li><strong>Jedha</strong> publie un guide de 10 techniques pour humaniser un texte IA, incluant des exemples concrets de prompts "avant/après".</li>
+<li>Le <strong>skill "humanizer"</strong> (publié sur GitHub en janvier 2026 par Siqi Chen) dépasse les 60 000 étoiles — c'est un ensemble d'instructions que Claude garde en mémoire pour humaniser automatiquement l'écriture.</li>
+<li><strong>Quillbot pour Chrome</strong> a ajouté un Humanizer et un détecteur d'IA directement dans son extension de navigateur, utilisable dans n'importe quel champ de texte web.</li>
+<li>La communauté GitHub multiplie les outils open source de type "humanize-text", incluant des versions adaptées au français, à l'italien, au chinois et plus.</li>
+</ul>
+<h2 id="7-actualites-tendances-etat-de-la-situation_1">7. Actualités, Tendances &amp; État de la situation</h2>
+<ul>
+<li>🚀 <strong>Anthropic entre en Bourse</strong> : l'éditeur de Claude a fait ses débuts au Nasdaq le 18 novembre, levant 81 milliards $ US (~115,4 milliards $ CAD) — la plus grosse levée de l'histoire de l'IA. Valorisée à 1 300 milliards $ US le premier soir, l'action a reculé de 8,5 % le lendemain.</li>
+<li><strong>Sierra</strong> (agents IA conversationnels) lève 1,75 milliard $ US à une valorisation de 30 milliards $ US, à peine quelques mois après un tour précédent de 950 millions $ US.</li>
+<li><strong>Isomorphic Labs</strong> (fondée par Demis Hassabis de Google DeepMind) lève 5 milliards $ US pour accélérer la découverte de médicaments par IA.</li>
+<li><strong>JPMorgan prévoit 450 milliards $ US de dette levée en 2027</strong> juste pour financer les investissements en infrastructure IA (centres de données, puces).</li>
+<li><strong>15 nouveaux modèles IA</strong> sont apparus cette semaine selon Frandroid, incluant Gemini 4 Neon, GPT-6.2 Astra, Qwen4-Max et un petit modèle Microsoft (Aion 1.0 Instruct) conçu pour tourner directement sur ton ordinateur avec seulement 8 Go de mémoire vidéo.</li>
+<li>Un chercheur d'Anthropic affirme avoir obtenu une preuve partielle de l'hypothèse de Riemann (un des plus grands mystères mathématiques non résolus) avec l'aide de Claude — mais un autre mathématicien conteste la primeur de la découverte.</li>
+</ul>
+<hr />
+<p>C'est tout pour cette semaine, les amis ! Le rythme ne ralentit pas — on se revoit dans 7 jours pour faire le point. D'ici là, allez tester un prompt ou deux, pis dites-moi comment ça s'est passé ! 🚀</p>
+  </div>
+
+
+  <a class="pdf-badge" href="rapport.pdf">📄 Télécharger le PDF</a>
+</div>
+<footer class="site-footer">Généré automatiquement chaque dimanche par l'Agent de Veille IA Hebdomadaire.</footer>
+
+</body>
+</html>

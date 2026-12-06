@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>IA 2026 : Grok attaque la vidéo, les Dots d&#39;OpenAI débarquent au Québec (presque), pis Lemon Squeezy ferme ses portes — Veille IA Hebdomadaire</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ton topo hebdo sans jargon : vidéo IA qui dépasse Sora, agents autonomes en France, et le vrai portrait des plateformes de paiement en français pour vendre ton app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>/* ==========================================================================
+   Agent de Veille IA Hebdomadaire — style &#34;magazine&#34; (web)
+   ========================================================================== */
+
+:root {
+  --bg: #f7f5f0;
+  --bg-card: #ffffff;
+  --ink: #1b1b1f;
+  --ink-soft: #52525b;
+  --accent: #6a3df5;
+  --accent-soft: #efe9ff;
+  --line: #e6e2d8;
+  --success: #0f8a5f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111114;
+    --bg-card: #1a1a1f;
+    --ink: #f2f1ee;
+    --ink-soft: #a3a3ad;
+    --accent: #a78bfa;
+    --accent-soft: #241c3d;
+    --line: #2c2c33;
+    --success: #34d399;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: &#34;Inter&#34;, &#34;Segoe UI&#34;, system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+h1, h2, h3, h4 {
+  font-family: &#34;Fraunces&#34;, Georgia, &#34;Times New Roman&#34;, serif;
+  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site-header {
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .kicker {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.site-header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 0.6rem;
+}
+
+.site-header p {
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+/* --- Cartes d&#39;archive (index) ------------------------------------------ */
+
+.archive-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+.report-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.report-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.report-card .date {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.report-card h2 {
+  font-size: 1.35rem;
+  margin: 0.4rem 0 0.5rem;
+}
+
+.report-card p {
+  color: var(--ink-soft);
+  margin: 0 0 1rem;
+}
+
+.report-card .links a {
+  font-weight: 600;
+  margin-right: 1.25rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 4rem 1rem;
+}
+
+/* --- Page d&#39;un rapport --------------------------------------------------- */
+
+.report-meta {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.report-content h2 {
+  font-size: 1.6rem;
+  margin-top: 3rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.report-content h3 {
+  font-size: 1.2rem;
+  margin-top: 2.2rem;
+  color: var(--accent);
+}
+
+.report-content h4 {
+  font-size: 1.02rem;
+  margin-top: 1.4rem;
+}
+
+.report-content p { margin: 0.9rem 0; }
+
+.report-content ul, .report-content ol {
+  padding-left: 1.4rem;
+}
+
+.report-content li { margin: 0.35rem 0; }
+
+.report-content blockquote {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.2rem;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
+
+.report-content blockquote p { margin: 0; }
+
+.report-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+}
+
+.report-content th, .report-content td {
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+}
+
+.report-content th {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.report-content code {
+  background: var(--accent-soft);
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.pdf-badge {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 0.7rem 1.3rem;
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.pdf-badge:hover { text-decoration: none; opacity: 0.9; }
+
+footer.site-footer {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  padding: 2rem 1rem 3rem;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a class="back-link" href="../../index.html">&larr; Retour à l'archive</a>
+
+
+
+  <header>
+    <div class="date">6 décembre 2026</div>
+    <h1>IA 2026 : Grok attaque la vidéo, les Dots d&#39;OpenAI débarquent au Québec (presque), pis Lemon Squeezy ferme ses portes</h1>
+    <p class="report-meta">Ton topo hebdo sans jargon : vidéo IA qui dépasse Sora, agents autonomes en France, et le vrai portrait des plateformes de paiement en français pour vendre ton app.<br>Taux utilisés : 1 USD = 1.4229 CAD · 1 EUR = 1.5404 CAD</p>
+  </header>
+
+
+  <div class="report-content">
+    <h2 id="section-1-etat-de-la-situation">SECTION 1 : ÉTAT DE LA SITUATION</h2>
+<p>Salut la gang ! ☕ Cette semaine, on fait le tour complet de l'écosystème IA pour que tu sois à jour sans avoir besoin d'un dictionnaire technique à côté de toi. C'est parti !</p>
+<hr />
+<h3 id="1-creation-multimedia-video-image-audio">1. Création Multimédia (Vidéo, Image &amp; Audio)</h3>
+<p><strong>Le topo pour comprendre où on en est :</strong></p>
+<p>En 2026, générer une vidéo avec l'IA, c'est plus une curiosité de labo — c'est devenu un vrai outil de travail. Mais attention, le marché s'est découpé en <strong>trois familles</strong> qu'il faut distinguer :</p>
+<ol>
+<li><strong>Texte vers vidéo</strong> : t'écris une description, l'IA te sort un clip.</li>
+<li><strong>Image vers vidéo</strong> : tu pars d'une photo et l'IA l'anime.</li>
+<li><strong>Vidéo avec avatar</strong> : un personnage virtuel qui parle (parfait pour des capsules de formation).</li>
+</ol>
+<p>Le gros changement cette année, c'est l'<strong>audio natif</strong> : avant, tu générais une vidéo muette pis tu devais ajouter le son toi-même. Astheure, des modèles comme Veo, Kling ou Seedance créent l'image ET le son (dialogues, musique, ambiance) en même temps, dans la même passe. Gros gain de temps.</p>
+<p>Côté facturation, la majorité des outils fonctionnent avec des <strong>crédits</strong> — une sorte de monnaie interne que tu achètes et qui se dépense selon la durée et la qualité de ta vidéo (un peu comme des jetons d'arcade).</p>
+<p><strong>Palmarès du moment :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Outil</th>
+<th>Pourquoi il gagne</th>
+<th>Prix d'entrée (CAD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇 1</td>
+<td><strong>Google Veo 3.1</strong></td>
+<td>Le plus polyvalent : qualité cinéma, audio natif, et le plus facile d'accès (appli Gemini, Flow ou API)</td>
+<td>~11,37 $ CAD/mois</td>
+</tr>
+<tr>
+<td>🥈 2</td>
+<td><strong>Seedance 2.5 (ByteDance)</strong></td>
+<td>Le champion de la durée (30 secondes, du jamais-vu) et de la qualité technique brute</td>
+<td>Variable selon crédits (via Dreamina, Runway ou Luma)</td>
+</tr>
+<tr>
+<td>🥉 3</td>
+<td><strong>Runway Gen-4.5</strong></td>
+<td>Le véritable "atelier" pour qui veut filmer ET monter au même endroit, avec contrôle de caméra avancé</td>
+<td>~625 crédits pour 52 secondes (tarif à l'usage)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>À retenir</strong> : Sora (le modèle vidéo d'OpenAI) est officiellement hors service depuis mars 2026 — si un comparatif t'en parle encore, il date.</p>
+</blockquote>
+<hr />
+<h3 id="2-developpement-codage-integrations">2. Développement, Codage &amp; Intégrations</h3>
+<p><strong>Le topo pour comprendre où on en est :</strong></p>
+<p>Le vocabulaire a changé : on ne parle plus juste d'un "assistant de code" qui te complète une ligne, mais d'<strong>agents de codage</strong> — des IA capables de lire tout ton projet, d'écrire plusieurs fichiers, de lancer des tests et même de livrer une fonctionnalité complète pendant que tu prends ton café. On distingue maintenant :</p>
+<ul>
+<li>Les <strong>IDE</strong> (environnement de développement intégré — ton éditeur de code, genre Word mais pour programmer) <strong>avec agent</strong> : Cursor, Windsurf.</li>
+<li>Les <strong>extensions</strong> dans ton éditeur existant : GitHub Copilot, Cline.</li>
+<li>Les <strong>agents CLI</strong> (ligne de commande — tu tapes des instructions en texte plutôt que de cliquer) : Claude Code, Codex.</li>
+<li>Les <strong>agents cloud</strong> autonomes qui travaillent sur un serveur à distance pendant que tu dors : Devin.</li>
+</ul>
+<p><strong>Palmarès du moment :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Outil</th>
+<th>Idéal pour</th>
+<th>Prix (CAD/mois)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇 1</td>
+<td><strong>Claude Code</strong></td>
+<td>Raisonnement complexe et débogage en profondeur</td>
+<td>~28,46 $ CAD (plan Pro, 20 $ US)</td>
+</tr>
+<tr>
+<td>🥈 2</td>
+<td><strong>Cursor</strong></td>
+<td>L'expérience IDE la plus intégrée, "tout-en-un"</td>
+<td>~28,46 $ CAD (plan Pro, 20 $ US)</td>
+</tr>
+<tr>
+<td>🥉 3</td>
+<td><strong>GitHub Copilot</strong></td>
+<td>Le choix sûr, le plus répandu (1,8 million d'abonnés payants)</td>
+<td>de 14,23 $ à 27,04 $ CAD (10-19 $ US)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ Fait cocasse de la semaine : Cursor a été racheté et se présente maintenant comme « <strong>Grok Build</strong> » sur son site, même si l'appli que tu télécharges garde encore l'ancien nom. De la confusion en perspective!</p>
+</blockquote>
+<hr />
+<h3 id="3-plateformes-de-paiement-merchant-of-record-pour-vendre-par-abonnement">3. Plateformes de Paiement (Merchant of Record) pour vendre par abonnement</h3>
+<p><strong>Le topo pour comprendre où on en est :</strong></p>
+<p>Petit rappel pour les nouveaux : un <strong>Merchant of Record</strong> (MOR), c'est une plateforme qui devient le "vendeur officiel" à ta place. Toi, tu factures via eux, et EUX s'occupent de calculer, collecter et remettre les taxes de vente dans chaque pays (TPS, TVQ, VAT européenne, etc.) — un vrai casse-tête si tu vends ton app à des clients un peu partout dans le monde. C'est différent d'un simple processeur de paiement (comme Stripe standard ou un terminal Interac), où TOI restes légalement responsable des taxes.</p>
+<p><strong>Grosse nouvelle qui touche tout le monde cette semaine : Lemon Squeezy ferme boutique.</strong> La plateforme n'accepte plus de nouveaux clients depuis le 16 novembre 2026, et arrête complètement de traiter les paiements le <strong>31 mars 2027</strong>. Si tu l'utilises, c'est le temps de magasiner un remplaçant.</p>
+<p><strong>⚠️ Constat important pour toi, francophone unilingue :</strong> en fouillant dans toutes les données de cette semaine, <strong>aucune des grandes plateformes MOR (Paddle, Creem, Dodo Payments, Polar, FastSpring) n'annonce explicitement une interface ou un support en français</strong>. C'est de l'anglais presque partout. Stripe, de son côté, est reconnu pour une interface multilingue plus large (incluant historiquement le français) via son produit Stripe Managed Payments, mais ce n'est pas confirmé spécifiquement cette semaine dans nos sources — à vérifier toi-même avant de signer.</p>
+<p><strong>Palmarès du moment :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Plateforme</th>
+<th>Bonne pour l'abonnement ?</th>
+<th>Simple à utiliser ?</th>
+<th>Gère les taxes ?</th>
+<th>Interface en français ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇 1</td>
+<td><strong>Paddle</strong></td>
+<td>Oui, conçu pour ça</td>
+<td>Oui, API moderne</td>
+<td>Oui, partout où ils opèrent</td>
+<td>Non confirmé — anglais par défaut</td>
+</tr>
+<tr>
+<td>🥈 2</td>
+<td><strong>Dodo Payments</strong></td>
+<td>Oui, avec frais d'abonnement distincts</td>
+<td>Oui</td>
+<td>Oui, incluant les frais internationaux</td>
+<td>Non confirmé — anglais par défaut</td>
+</tr>
+<tr>
+<td>🥉 3</td>
+<td><strong>Creem</strong></td>
+<td>Oui</td>
+<td>Oui, le plus simple des trois</td>
+<td>Oui</td>
+<td>Non confirmé — anglais par défaut</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tableau de tarification (converti en CAD, taux du jour) :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Plateforme</th>
+<th>Par transaction</th>
+<th>Carte hors US</th>
+<th>Frais d'abonnement</th>
+<th>Frais mensuel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paddle</td>
+<td>5 % + 0,71 $ CAD</td>
+<td>Aucun supplément</td>
+<td>Aucun</td>
+<td>0 $</td>
+</tr>
+<tr>
+<td>Dodo Payments</td>
+<td>4 % + 0,57 $ CAD</td>
+<td>+1,5 %</td>
+<td>+0,5 %</td>
+<td>0 $</td>
+</tr>
+<tr>
+<td>Creem</td>
+<td>3,9 % + 0,57 $ CAD</td>
+<td>Aucun supplément</td>
+<td>Aucun</td>
+<td>0 $</td>
+</tr>
+<tr>
+<td>Polar</td>
+<td>5 % + 0,71 $ CAD (ou 3,8 % + 0,57 $ CAD sur le plan Pro)</td>
+<td>+1,5 %</td>
+<td>Aucun</td>
+<td>0 $ ou ~28,46 $ CAD/mois</td>
+</tr>
+</tbody>
+</table>
+<p><strong>📌 Notre recommandation pour toi :</strong> Si le français de l'interface est un critère non-négociable, <strong>ne tiens rien pour acquis</strong> — contacte le support de Paddle ou de Dodo Payments directement par courriel avant de t'inscrire pour confirmer s'ils offrent un minimum de support en français (même si le tableau de bord reste en anglais). En attendant une vraie option 100 % francophone, <strong>Paddle</strong> reste le choix le plus mature et le plus éprouvé pour un premier lancement SaaS à l'international — mais prépare-toi à naviguer en anglais.</p>
+<hr />
+<h3 id="4-productivite-recherche">4. Productivité &amp; Recherche</h3>
+<p><strong>Le topo pour comprendre où on en est :</strong></p>
+<p>La distinction à retenir : un assistant <strong>généraliste</strong> (ChatGPT, Claude, Gemini) répond à tout, alors qu'un outil de <strong>recherche</strong> (Perplexity, NotebookLM) est optimisé pour fouiller le web ou tes propres documents et te citer ses sources — un peu comme un bibliothécaire ultra-rapide plutôt qu'un ami qui jase de tout.</p>
+<p><strong>Palmarès du moment :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Outil</th>
+<th>Force principale</th>
+<th>Prix (CAD/mois)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇 1</td>
+<td><strong>Claude</strong></td>
+<td>Documents longs, analyse nuancée, excellent en rédaction</td>
+<td>~28,46 $ CAD (20 $ US)</td>
+</tr>
+<tr>
+<td>🥈 2</td>
+<td><strong>ChatGPT</strong></td>
+<td>Le plus polyvalent, multimodal (texte, image, voix)</td>
+<td>~28,46 $ CAD (20 $ US)</td>
+</tr>
+<tr>
+<td>🥉 3</td>
+<td><strong>Perplexity</strong></td>
+<td>La référence pour la recherche sourcée en temps réel</td>
+<td>~28,46 $ CAD (20 $ US)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💬 Mention spéciale : <strong>NotebookLM</strong> de Google reste gratuit et excellent pour résumer TES propres documents (PDF, notes) plutôt que de chercher sur le web.</p>
+</blockquote>
+<hr />
+<h3 id="5-agents-creation-dautomatisations">5. Agents &amp; Création d'automatisations</h3>
+<p><strong>Le topo pour comprendre où on en est :</strong></p>
+<p>Un <strong>agent IA</strong>, contrairement à un simple chatbot, ne fait pas juste répondre — il <strong>agit</strong> : il navigue sur le web, remplit des formulaires, envoie des courriels, ou enchaîne plusieurs étapes tout seul. On distingue le <strong>no-code</strong> (tu assembles des blocs visuels, zéro ligne de code, comme Zapier ou Make) du <strong>low-code/technique</strong> (n8n, qui demande un peu plus de logique mais offre plus de contrôle).</p>
+<p><strong>Palmarès du moment :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Outil</th>
+<th>Idéal pour</th>
+<th>Prix d'entrée (CAD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇 1</td>
+<td><strong>n8n</strong></td>
+<td>Équipes techniques qui veulent des agents avancés et l'auto-hébergement (tu gardes tes données chez toi)</td>
+<td>~34,15 $ CAD/mois (24 $ US, cloud) ou gratuit en auto-hébergé</td>
+</tr>
+<tr>
+<td>🥈 2</td>
+<td><strong>Make</strong></td>
+<td>Le meilleur rapport simplicité/prix pour des automatisations visuelles complexes</td>
+<td>dès ~12,81 $ CAD/mois (9 $ US)</td>
+</tr>
+<tr>
+<td>🥉 3</td>
+<td><strong>Zapier</strong></td>
+<td>Le plus grand catalogue d'intégrations (plus de 7 000 applications connectées)</td>
+<td>~42,68 $ CAD/mois (29,99 $ US)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="6-ecriture-naturelle-ecrire-comme-un-humain-prompts-cles">6. Écriture naturelle ("Écrire comme un humain") &amp; Prompts clés</h3>
+<p><strong>Le topo pour comprendre où on en est :</strong></p>
+<p>Les outils d'« humanisation » de texte existent pour reformuler un texte généré par IA afin qu'il sonne moins robotique et évite la détection automatique. Mais attention : la loi européenne (l'<strong>AI Act</strong>, le gros règlement européen sur l'IA) exige maintenant que les textes générés par IA portent une <strong>signature numérique invisible</strong> (un filigrane caché dans le choix des mots). Résultat : utiliser un "humanizer" pour contourner ça pourrait carrément devenir délicat légalement en Europe.</p>
+<p><strong>Palmarès du moment :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Outil</th>
+<th>Force</th>
+<th>Prix (CAD/mois)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇 1</td>
+<td><strong>Walter Writes</strong></td>
+<td>Le seul qui combine vrai contournement de détection ET qualité d'écriture préservée</td>
+<td>Non précisé — essai disponible</td>
+</tr>
+<tr>
+<td>🥈 2</td>
+<td><strong>Undetectable AI</strong></td>
+<td>Meilleure qualité d'écriture pure (71 % selon les tests)</td>
+<td>Essai limité</td>
+</tr>
+<tr>
+<td>🥉 3</td>
+<td><strong>WriteHuman</strong></td>
+<td>Bon équilibre, trois paliers clairs</td>
+<td>de 25,61 $ à 68,30 $ CAD (18-48 $ US)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>📝 <strong>Prompt clé à retenir pour écrire naturel (sans juste dire "humanise ce texte") :</strong><br />
+« Réécris ce texte en variant la longueur des phrases, en évitant les tirets cadratins, les énumérations à puces excessives, les formules comme "en conclusion" ou "il est important de noter", et en gardant un ton conversationnel comme si j'expliquais ça à un ami autour d'un café. »</p>
+</blockquote>
+<hr />
+<h3 id="7-actualites-tendances-etat-de-la-situation">7. Actualités, Tendances &amp; État de la situation</h3>
+<p><strong>Le topo pour comprendre où on en est :</strong></p>
+<p>2026 marque un virage clair : on passe de l'<strong>IA qui répond</strong> à l'<strong>IA qui agit</strong> (l'« IA agentique »). Les grandes entreprises mesurent maintenant le retour sur investissement de leurs projets IA (deux tiers y arrivent, contre seulement un tiers l'an dernier selon KPMG), mais il y a une vraie <strong>fracture</strong> entre grandes entreprises (67 % d'adoption) et PME (34 %) — surtout à cause du coût de l'infrastructure et du manque de compétences internes.</p>
+<hr />
+<h2 id="section-2-nouveautes-de-la-semaine">SECTION 2 : NOUVEAUTÉS DE LA SEMAINE</h2>
+<h3 id="1-creation-multimedia">1. Création Multimédia</h3>
+<ul>
+<li>🚀 <strong>Grok Imagine (xAI, l'entreprise d'Elon Musk) progresse fort en vidéo</strong> — toujours la version 1.5, mais nettement améliorée en cohérence et en réalisme. Pas encore au niveau de Seedance 2.5, mais à surveiller de près. Réservé aux abonnés payants (Premium, SuperGrok).</li>
+<li>🎨 <strong>Black Forest Labs lance FLUX 3.1</strong> — génération d'images en seulement 3 secondes.</li>
+<li>🔊 <strong>Dreamina lance Seed Audio 1.5</strong> — ajoute le son à tes vidéos en une seule passe.</li>
+<li>🎬 <strong>Kling AI s'associe à Dolby</strong> pour intégrer le Dolby Vision (meilleurs contrastes, couleurs plus riches) dans ses vidéos générées. Aucun détail technique encore sur la disponibilité.</li>
+<li>🎥 <strong>PixVerse présente C1</strong>, son premier modèle conçu spécifiquement pour la production cinéma (jusqu'à 1080p, 15 secondes avec audio).</li>
+<li>📈 <strong>PixVerse rejoint les licornes mondiales de l'IA</strong> avec la plus grande levée de fonds en Asie pour la génération vidéo.</li>
+</ul>
+<hr />
+<h3 id="2-developpement-codage-integrations_1">2. Développement, Codage &amp; Intégrations</h3>
+<ul>
+<li>🧩 <strong>IntelliJ LSP atteint la version 1.0</strong> — ça permet une meilleure intégration des agents de codage directement dans l'environnement JetBrains (IntelliJ IDEA, PyCharm, etc.).</li>
+<li>👋 <strong>JetBrains annonce un plan de départs volontaires</strong> : le PDG confirme que l'entreprise va devenir plus petite et se recentrer sur les agents de codage IA via JetBrains Air, un signe clair de la transformation du métier de développeur.</li>
+<li>🛠️ <strong>Guide publié par It-Connect</strong> pour distinguer les familles d'outils agentiques : IDE avec agent intégré (Cursor, Windsurf), extensions (Copilot Chat, Cline), et agents cloud (Devin, GitHub Copilot Workspace).</li>
+<li>⚰️ <strong>Roo Code est maintenant archivé</strong> (depuis le 15 mai 2026) et <strong>Continue</strong> n'est plus maintenu — si tu utilisais l'un de ces deux, c'est le temps de migrer.</li>
+</ul>
+<hr />
+<h3 id="3-plateformes-de-paiement">3. Plateformes de Paiement</h3>
+<ul>
+<li>💀 <strong>Confirmation officielle de la fermeture de Lemon Squeezy</strong> : plus aucun nouveau compte depuis le 16 novembre 2026, arrêt total des paiements le 31 mars 2027. Si tu l'utilisais pour vendre ton app, planifie ta migration dès maintenant vers Paddle, Dodo Payments ou Creem.</li>
+<li>📊 Un comparatif frais publié le 5 décembre 2026 (Pocketsflow) confirme les tarifs actuels des 5 principaux MOR : tous facturent entre 2 % et 5 % par transaction, avec ou sans frais mensuel.</li>
+<li>⚖️ Rappel juridique important : un MOR n'est pas la même chose qu'un <strong>PayFac</strong> (facilitateur de paiement) — dans un MOR, c'est la plateforme qui est légalement responsable envers le client en cas de litige, pas toi.</li>
+</ul>
+<hr />
+<h3 id="4-productivite-recherche_1">4. Productivité &amp; Recherche</h3>
+<ul>
+<li>🇨🇦 <strong>Pierre AI</strong>, un assistant personnel créé par trois jeunes Québécois de 20 ans, fait les manchettes du Journal de Montréal (1er décembre) : il peut accomplir en quelques minutes des tâches qui prennent normalement plusieurs jours. Une fierté locale à suivre!</li>
+<li>🏦 <strong>Crédit Agricole</strong> mise sur un assistant IA commun (en partenariat avec Mistral AI) pour éviter la multiplication d'outils IA dans ses différentes divisions.</li>
+<li>🤖 <strong>Dots d'OpenAI débarque en France</strong> (voir section Agents ci-dessous) — un pas de plus vers des assistants qui travaillent en arrière-plan plutôt que de simplement répondre à tes questions.</li>
+</ul>
+<hr />
+<h3 id="5-agents-creation-dautomatisations_1">5. Agents &amp; Création d'automatisations</h3>
+<p>C'est LA grosse nouvelle de la semaine, alors on prend le temps :</p>
+<ul>
+<li>🟢 <strong>OpenAI lance ses "Dots" en France et dans l'Union Européenne</strong> (2 décembre 2026), deux mois après leur sortie aux États-Unis. Ce sont des agents autonomes — présentés sous forme de petites créatures mignonnes — basés sur <strong>GPT-6 Astra</strong>, capables de réserver un voyage, faire des courses, répondre à des courriels, et se connecter à plus de 4 000 applications (Slack, Gmail, Teams).</li>
+<li><strong>Partenaires de lancement en France</strong> : BlaBlaCar, Carrefour, Darty, Fnac, Sephora, Leboncoin.</li>
+<li><strong>Condition d'accès</strong> : tu dois avoir 18 ans et être abonné à ChatGPT Plus (~35,43 $ CAD/mois, soit 23 € converti) ou ChatGPT Pro (~158,66 $ CAD/mois, soit 103 €).</li>
+<li>⚠️ Limite actuelle : le Dot ne peut pas encore acheter un produit tout seul — il te prévient et c'est toi qui finalises l'achat.</li>
+<li>🏢 <strong>Salesforce lance Agent Identity et Agent Memory</strong> (3 décembre) — chaque agent IA en entreprise a maintenant sa propre identité et peut partager le contexte client entre humains et machines. Disponibilité générale prévue le 8 décembre.</li>
+<li>📞 <strong>AWS lance "Resolutions"</strong> pour Amazon Connect — un agent capable de régler un problème de livraison, envoyer une étiquette de retour et initier un remboursement sans intervention humaine, avec basculement vers un humain en cas de pépin.</li>
+</ul>
+<hr />
+<h3 id="6-ecriture-naturelle-prompts-cles">6. Écriture naturelle &amp; Prompts clés</h3>
+<ul>
+<li>⚖️ <strong>L'AI Act européen entre en vigueur le 2 décembre 2026</strong> avec deux nouvelles obligations majeures :<br />
+  1. ChatGPT, Claude, Gemini, Copilot, Midjourney et Le Chat doivent maintenant <strong>signer numériquement</strong> tout texte, image, son ou vidéo généré (filigrane invisible). Une simple correction orthographique ou mise en forme échappe à l'obligation.<br />
+  2. Interdiction des applications de "déshabillage" par IA.</li>
+<li><strong>Amende possible : jusqu'à 15 millions d'euros ou 3 % du chiffre d'affaires mondial</strong> pour les entreprises qui ne respectent pas la règle.</li>
+<li>🔍 <strong>Faille déjà découverte</strong> : la signature se détecte dans 95 % des cas sur un texte de 400 mots... mais ce taux tombe à <strong>66 %</strong> si un mot sur dix est remplacé par un synonyme. Autrement dit, un petit coup de polissage humain suffit à brouiller les pistes.</li>
+</ul>
+<blockquote>
+<p>📝 <strong>Nouveau prompt à tester cette semaine :</strong><br />
+« Remplace environ 10 % des mots de ce texte par des synonymes naturels, sans changer le sens, pour varier le style d'écriture. »</p>
+</blockquote>
+<hr />
+<h3 id="7-actualites-tendances-etat-de-la-situation_1">7. Actualités, Tendances &amp; État de la situation</h3>
+<ul>
+<li>💸 <strong>OpenAI prévoit un flux de trésorerie négatif de 45 milliards $ US cette année</strong> (environ 64 milliards $ CAD) — presque le double de ses prévisions de février. En parallèle, l'entreprise peinerait à boucler une levée de fonds de 20 milliards $ US sur une valorisation de 1 250 milliards $ US (en baisse par rapport aux ambitions de septembre).</li>
+<li>🔬 <strong>Discovery Loop</strong>, la nouvelle startup de Jeff Dean (ex-Google) dédiée à accélérer la recherche scientifique par IA, boucle un tour de table d'amorçage de <strong>1,2 milliard $ US</strong> (~1,7 milliard $ CAD), avec des investisseurs individuels prestigieux comme Geoffrey Hinton et Yann LeCun.</li>
+<li>🏗️ <strong>Hut 8 signe un bail de 18 ans à 7,2 milliards $ US</strong> pour un centre de données destiné à un « développeur de modèles d'IA de pointe ».</li>
+<li>🇫🇷 <strong>Remanence</strong>, fondée par d'anciens de H Company, lève 30 millions $ US pour transformer les données générées par les agents IA d'entreprise en modèles spécialisés.</li>
+<li>🇫🇷 <strong>Semaine plus tranquille côté levées de fonds françaises</strong> : seulement 7,5 millions € récoltés (contre 89 millions € l'an dernier à la même période) — un ralentissement notable à surveiller.</li>
+</ul>
+<hr />
+<p>C'est tout pour cette semaine! Si t'as des questions sur un outil en particulier, n'hésite pas à revenir checker le prochain rapport. D'ici là, bon test de tes agents IA — mais garde un œil dessus, ils ont encore tendance à avoir besoin d'un boss humain! 👋</p>
+  </div>
+
+
+  <a class="pdf-badge" href="rapport.pdf">📄 Télécharger le PDF</a>
+</div>
+<footer class="site-footer">Généré automatiquement chaque dimanche par l'Agent de Veille IA Hebdomadaire.</footer>
+
+</body>
+</html>
